@@ -14,6 +14,18 @@
 | AI voice streaming | Python/Java gateway | internal transport | Private | Planned; browser WebRTC/WS |
 | IAM session/OIDC | Java IdP | Auth Web/Portal/Atlas Web | **OAuth/HTTPS, not Protobuf login** | Separate implementation |
 
+## Detailed contract module designs
+
+| Contract module | Design |
+|---|---|
+| Common transport primitives | [Common Contracts](./common-design.md) |
+| Public catalog, cart and checkout | [Public Commerce Contracts](./public-commerce-design.md) |
+| User, organization and commerce-customer facts | [Identity Lifecycle Events](./identity-events-design.md) |
+| Theme, extension, installation and publication management | [Storefront Management Contracts](./storefront-management-design.md) |
+| Private provider capability views and facts | [Provider Capability Contracts](./provider-capabilities-design.md) |
+
+Contract documentation follows the [contract module documentation standard](../architecture/module-documentation-standard.md). The contracts repository remains schema-only; implementation layers stay in the service that owns the behavior.
+
 ## Delivery order
 
 1. Shared contract repository rules, Buf v2 lint/build, breaking baseline, alpha common/messages, GitHub CI.
