@@ -28,6 +28,8 @@ Schema does not bypass application commands and queries. Implement gRPC interfac
 
 Use CQRS intentionally for distinct state-mutating operations and read projections. Avoid exposing one gRPC method for every private aggregate method or distributing Java domain class definitions.
 
+The schema-only exception and the required command/query/event documentation are defined in [the contract module documentation standard](module-documentation-standard.md). Runtime services keep the four implementation layers; this repository keeps only their published transport language.
+
 ## Browser security
 
 Generated JS can represent a private service even when it is not callable: **never publish internal tool/payment/credential service descriptors in browser public packages**. The Theme SDK only imports an reviewed public contract subset. Browser session authentication remains OIDC/HTTPS, not gRPC auth.
